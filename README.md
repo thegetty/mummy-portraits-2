@@ -127,6 +127,9 @@ Add cc icons to PDF output
 **_includes/components/license-icons.js**
 Remove icons from EPUB output to avoid validation issues with SVGs
 
+**_includes/components/lightbox/data.js**
+Update src paths for images in tables when displaying in lightbox
+
 **_layouts/cover.liquid**
 Display multilayered cover image in animated quadrants
 

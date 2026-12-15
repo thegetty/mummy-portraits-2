@@ -1,3 +1,7 @@
+//
+// CUSTOMIZED FILE
+// Update src paths for images in tables when displaying in lightbox
+//
 import { html } from '#lib/common-tags/index.js'
 
 /**
@@ -17,6 +21,7 @@ export default function (eleventyConfig) {
   const figureVideoElement = eleventyConfig.getFilter('figureVideoElement')
   const markdownify = eleventyConfig.getFilter('markdownify')
   const slugify = eleventyConfig.getFilter('slugify')
+  const { url: pubUrl } = eleventyConfig.globalData.publication
 
   /**
    * lightboxData shortcode component function
@@ -53,11 +58,20 @@ export default function (eleventyConfig) {
       const isVideo = mediaType === 'video' || mediaType === 'vimeo' || mediaType === 'youtube'
 
       const figureElement = async (figure) => {
+
+        // Update image paths in tables
+        let tableFullDeployPath = ''
+        if (mediaType === 'table') {
+          const table = await figureTableElement(figure)
+          const path = new URL(pubUrl).pathname;
+          tableFullDeployPath = table.replace("/_assets/images/", path + "_assets/images/")
+        }
+
         switch (true) {
           case isAudio:
             return figureAudioElement(figure)
           case mediaType === 'table':
-            return `<div class="overflow-container">${await figureTableElement(figure)}</div>`
+            return `<div class="overflow-container">${tableFullDeployPath}</div>`
           case isVideo:
             return figureVideoElement({ ...figure, lightbox: true })
           case mediaType === 'image':
