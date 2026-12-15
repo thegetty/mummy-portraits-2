@@ -64,7 +64,7 @@ export default function (eleventyConfig) {
         if (mediaType === 'table') {
           const table = await figureTableElement(figure)
           const path = new URL(pubUrl).pathname;
-          tableFullDeployPath = table.replace("/_assets/images/", path + "_assets/images/")
+          tableFullDeployPath = table.replaceAll("/_assets/images/", path + "_assets/images/")
         }
 
         switch (true) {
